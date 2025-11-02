@@ -1,0 +1,48 @@
+model:
+  name: "google/flan-t5-small"
+  task: "text2text-generation"
+  quantization:
+    enabled: true
+    load_in_8bit: true
+    device_map: "auto"
+
+sagemaker:
+  instance_type: "ml.g4dn.xlarge"  # GPU instance for better performance
+  instance_count: 1
+  endpoint_name: "flan-t5-small-endpoint"
+  model_name: "flan-t5-small-model"
+  execution_role: null  # Will be retrieved from AWS
+
+autoscaling:
+  enabled: true
+  min_capacity: 1
+  max_capacity: 3
+  target_invocations_per_instance: 100
+  scale_in_cooldown: 300
+  scale_out_cooldown: 60
+
+monitoring:
+  cloudwatch:
+    namespace: "SageMaker/ModelDeployment"
+    log_group: "/aws/sagemaker/Endpoints"
+    metrics:
+      - "ModelLatency"
+      - "Invocations"
+      - "InvocationsPerInstance"
+      - "ModelSetupTime"
+  xray:
+    enabled: true
+    sampling_rate: 0.1
+
+cost:
+  budget_name: "sagemaker-deployment-budget"
+  monthly_limit: 100  # USD
+  alert_threshold: 80  # percentage
+  notification_email: "your-email@example.com"
+
+inference:
+  max_length: 512
+  temperature: 0.7
+  top_p: 0.9
+  num_beams: 4
+  batch_size: 1

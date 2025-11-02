@@ -1,0 +1,23 @@
+# Core dependencies
+torch>=2.0.0
+transformers>=4.30.0
+sagemaker>=2.150.0
+boto3>=1.26.0
+
+# Quantization
+bitsandbytes>=0.41.0
+accelerate>=0.20.0
+
+# API and serving
+flask>=2.3.0
+gunicorn>=21.0.0
+
+# Monitoring and logging
+cloudwatch-metrics>=1.0.0
+aws-xray-sdk>=2.12.0
+
+# Utilities
+numpy>=1.24.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
